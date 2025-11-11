@@ -3,7 +3,10 @@
  * Retrieves and formats the global playbook
  */
 
-import { bulletRepository } from '../../services/repositories/BulletRepository.js';
+import {
+  bulletRepository,
+  type Bullet,
+} from '../../services/repositories/BulletRepository.js';
 
 /**
  * Retrieves all bullets from a playbook and formats them for LLM consumption
@@ -21,7 +24,7 @@ export async function retrieveGlobalPlaybook(
   }
 
   // Format bullets for playbook context
-  const bulletTexts = bullets.map((bullet: any) => {
+  const bulletTexts = bullets.map((bullet: Bullet) => {
     const metadata = bullet.bullet_metadata;
     return `[${bullet.id}] helpful=${metadata.helpful_count} harmful=${metadata.harmful_count} :: ${bullet.content}`;
   });

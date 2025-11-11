@@ -10,4 +10,11 @@ wheels/
 .venv
 .cursor
 .env
+.env.development
 .ruff_cache
+
+# Claude Code configuration
+.claude/
+
+# Database files
+*.db

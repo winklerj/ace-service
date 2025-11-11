@@ -16,13 +16,22 @@ export interface Bullet {
   modified_at: Date;
 }
 
+interface BulletRow {
+  id: string;
+  playbook_id: string;
+  content: string;
+  bullet_metadata: string | BulletMetadata;
+  created_at: Date;
+  modified_at: Date;
+}
+
 type CounterType = 'helpful' | 'harmful' | 'neutral';
 
 export class BulletRepository {
   /**
    * Parse bullet_metadata from database (can be string or object)
    */
-  private parseMetadata(metadata: any): BulletMetadata {
+  private parseMetadata(metadata: string | BulletMetadata): BulletMetadata {
     if (typeof metadata === 'string') {
       return JSON.parse(metadata);
     }
@@ -90,7 +99,7 @@ export class BulletRepository {
       .select('*')
       .orderBy('created_at', 'asc');
 
-    return bullets.map((bullet: any) => ({
+    return bullets.map((bullet: BulletRow) => ({
       ...bullet,
       bullet_metadata: this.parseMetadata(bullet.bullet_metadata),
     }));
@@ -177,7 +186,7 @@ export class BulletRepository {
       .orderBy('created_at', 'asc')
       .limit(k);
 
-    return bullets.map((bullet: any) => ({
+    return bullets.map((bullet: BulletRow) => ({
       ...bullet,
       bullet_metadata: this.parseMetadata(bullet.bullet_metadata),
     }));

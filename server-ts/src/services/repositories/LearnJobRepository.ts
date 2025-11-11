@@ -43,24 +43,42 @@ export interface LearnJobUpdateData {
   curation?: Curation;
 }
 
+interface LearnJobRow {
+  id: string;
+  playbook_id: string;
+  status: LearnJobStatus;
+  error: string | null;
+  reflection: string | Reflection | null;
+  curation: string | Curation | null;
+  created_at: Date;
+  modified_at: Date;
+}
+
+interface LearnJobUpdateRow {
+  status: LearnJobStatus;
+  error?: string;
+  reflection?: string;
+  curation?: string;
+}
+
 export class LearnJobRepository {
   /**
    * Parse JSON field from database (can be string or object)
    */
-  private parseJSON<T>(value: any): T | null {
+  private parseJSON<T>(value: unknown): T | null {
     if (value === null || value === undefined) {
       return null;
     }
     if (typeof value === 'string') {
-      return JSON.parse(value);
+      return JSON.parse(value) as T;
     }
-    return value;
+    return value as T;
   }
 
   /**
    * Transform database row to LearnJob with parsed JSON fields
    */
-  private transformRow(row: any): LearnJob {
+  private transformRow(row: LearnJobRow): LearnJob {
     return {
       ...row,
       reflection: this.parseJSON<Reflection>(row.reflection),
@@ -131,7 +149,7 @@ export class LearnJobRepository {
       throw new Error(`Learn job with id ${id} not found`);
     }
 
-    const updateData: any = { status };
+    const updateData: LearnJobUpdateRow = { status };
 
     if (error !== undefined) {
       updateData.error = error;
@@ -162,7 +180,7 @@ export class LearnJobRepository {
       .select('*')
       .orderBy('created_at', 'desc');
 
-    return jobs.map((job: any) => this.transformRow(job));
+    return jobs.map((job: LearnJobRow) => this.transformRow(job));
   }
 }
 
