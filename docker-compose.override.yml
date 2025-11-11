@@ -1,0 +1,10 @@
+# This file is automatically used by Docker Compose to override settings
+# For development mode, it enables hot reload and uses Dockerfile.dev
+# For production, rename this file or use: docker compose -f docker-compose.yml up
+
+services:
+  api:
+    build:
+      dockerfile: Dockerfile.dev
+    environment:
+      - NODE_ENV=development
