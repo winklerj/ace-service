@@ -1,16 +1,17 @@
 import type { Knex } from 'knex';
 import dotenv from 'dotenv';
-import { join } from 'path';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
 
 dotenv.config();
 
 // Get directory of this file for resolving migration paths
 // In Jest environment, __dirname is available via globals
-// In ESM runtime, we use process.cwd() + relative path
+// In ESM runtime, we use import.meta.url
 const currentDir =
   typeof __dirname !== 'undefined'
     ? __dirname
-    : join(process.cwd(), 'src', 'database');
+    : dirname(fileURLToPath(import.meta.url));
 
 const config: Knex.Config = {
   client: 'postgresql',
