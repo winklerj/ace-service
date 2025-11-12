@@ -131,4 +131,20 @@ app.post(
   }
 );
 
+/**
+ * DELETE /:bulletId
+ * Delete a bullet
+ */
+app.delete('/:bulletId', async (c) => {
+  const bulletId = c.req.param('bulletId');
+
+  const deleted = await bulletRepository.delete(bulletId);
+
+  if (!deleted) {
+    return c.json({ error: 'Bullet not found' }, 404);
+  }
+
+  return c.json({ message: 'Bullet deleted successfully' }, 200);
+});
+
 export default app;
